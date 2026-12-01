@@ -32,6 +32,10 @@
 
 - 討論開發計畫時先提出驗收條件（Acceptance Criteria, AC），使用者確認後才開始實作。
 
+# 網頁
+
+- 如果有網頁的改動，詢問使用者要不要網頁品質用 awwwards, webby awards, FWA 獲獎程度為目標，透過自我檢查，反覆提升品質，直到達到該品質標準為止。
+
 # Java
 
 - 盡可能不要修改 `application.properties`；有修改時要在回報中說明改了什麼、為什麼必須改。
