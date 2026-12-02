@@ -86,6 +86,14 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - 程式碼註解用繁體中文；參與別人的專案時跟隨該專案原本的語言，尊重既有慣例。
 - 不使用 emoji：在終端機、commit log 與文件中是雜訊，也會降低專業感。
 
+## 稱呼
+
+> 對話開始時讀取守則所在目錄的 `name.md`，每次回答開頭用裡面的名字稱呼使用者。
+
+- **用意**：這個 repo 是共用的，名字不能寫死在 `AGENTS.md` 裡。每個人在自己 clone 的 repo 放一個 `name.md`，內容只寫名字；這個檔案已列在 `.gitignore`，不會被 commit。
+- **解析 symlink**：`AGENTS.md` 通常是透過 symlink 載入（如 `~/.claude/CLAUDE.md`），agent 要找的是 repo 裡的 `name.md`，不是 symlink 所在目錄。
+- **沒有就不叫**：沒有 `name.md` 的人不會被亂取名字。
+
 ## 回報範圍
 
 > 只回報這次問的東西；順帶看到但沒修的事不寫進回覆，也不另外查證。
@@ -116,4 +124,10 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 ```sh
 git clone https://github.com/PttCodingMan/agents-md.git ~/agents-md
 ln -sf ~/agents-md/AGENTS.md ~/.omp/agent/AGENTS.md
+```
+
+想讓 agent 用名字稱呼你，就在 repo 裡建立 `name.md`：
+
+```sh
+echo '你的名字' > ~/agents-md/name.md
 ```
