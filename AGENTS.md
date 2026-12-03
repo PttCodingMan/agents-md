@@ -57,6 +57,7 @@
 2. 只 commit 這次工作改動的內容，不把使用者或其他來源未完成的改動一起提交。
 3. 目前在預設分支（如 `main`、`master`）上時，commit 前先詢問使用者要不要開 feature branch；使用者同意就開新 branch 後 commit 並 push 到該 branch，不同意就只在本地 commit、不 push。
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，詢問使用者要不要開 PR。
+5. commit message、PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Co-Authored-By: Claude ...`、`Generated with Claude Code`、session 連結）；該專案要求揭露 AI 使用時，依該專案規定。
 
 # 讀取檔案
 

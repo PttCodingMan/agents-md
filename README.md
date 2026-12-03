@@ -78,6 +78,13 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
   npx skills add addyosmani/agent-skills --skill test-driven-development -g
   ```
 
+## 版本控制：不加 AI 署名
+
+> commit、PR 與 GitHub 留言不加 AI 署名或來源標記；專案要求揭露 AI 使用時依專案規定。
+
+- **用意**：這些內容由我 review 並負責，署名與 session 連結對讀者沒有資訊價值，只是雜訊。
+- **但書**：有些開源專案規定要揭露 AI 使用（如 commit trailer 或 PR 描述中註明），參與這類專案時以專案規定為準。
+
 ## 讀取檔案
 
 > 讀取大型或結構化檔案時，盡可能寫腳本只擷取需要的部分，不把整份檔案讀進對話。
