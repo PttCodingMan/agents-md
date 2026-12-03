@@ -58,6 +58,10 @@
 3. 目前在預設分支（如 `main`、`master`）上時，commit 前先詢問使用者要不要開 feature branch；使用者同意就開新 branch 後 commit 並 push 到該 branch，不同意就只在本地 commit、不 push。
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，詢問使用者要不要開 PR。
 
+# 讀取檔案
+
+- 讀取大型或結構化的檔案（如 log、CSV、JSON、xlsx、PDF）時，盡可能寫腳本只擷取需要的部分（篩選、統計、取特定欄位或範圍），不把整份檔案讀進對話。
+
 # 回覆語言與格式
 
 - 回覆一律使用繁體中文，盡可能簡短，只寫必要的資訊。
