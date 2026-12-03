@@ -57,11 +57,19 @@
 2. 只 commit 這次工作改動的內容，不把使用者或其他來源未完成的改動一起提交。
 3. 目前在預設分支（如 `main`、`master`）上時，commit 前先詢問使用者要不要開 feature branch；使用者同意就開新 branch 後 commit 並 push 到該 branch，不同意就只在本地 commit、不 push。
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，詢問使用者要不要開 PR。
+5. commit message、PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Co-Authored-By: Claude ...`、`Generated with Claude Code`、session 連結）；該專案要求揭露 AI 使用時，依該專案規定。
 
 # 讀取檔案
 
 - 讀取大型或結構化的檔案（如 log、CSV、JSON、xlsx、PDF）時，盡可能寫腳本只擷取需要的部分（篩選、統計、取特定欄位或範圍），不把整份檔案讀進對話。
 - 程式碼不適用此條，照常直接讀取。
+
+# 寫作風格
+
+- 撰寫或修改給人讀的文字時，依語言讀取這份守則實際所在目錄（解析 symlink 後的路徑）裡對應的 skill，照它的規則檢查：
+  - 英文（commit message、PR 標題與描述、GitHub 留言、英文文件）：`skills/humanizer/SKILL.md`，用 Embedded mode，直接產出定稿。
+  - 繁體中文文件：`skills/speak-human-tw/SKILL.md`。檢查自己寫的內容時跳過清單確認、直接套用，回報時附上改了哪些地方的摘要；改寫使用者寫的文字時，照 skill 預設先列清單、等使用者確認。
+- 對話回覆、程式碼與程式碼註解、log、設定檔不套用。
 
 # 回覆語言與格式
 

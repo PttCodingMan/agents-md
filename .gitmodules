@@ -1,0 +1,6 @@
+[submodule "skills/speak-human-tw"]
+	path = skills/speak-human-tw
+	url = https://github.com/Raymondhou0917/speak-human-tw.git
+[submodule "skills/humanizer"]
+	path = skills/humanizer
+	url = https://github.com/blader/humanizer.git
