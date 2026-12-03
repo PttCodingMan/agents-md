@@ -72,11 +72,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **用專案自己的測試指令**：agent 容易直接假設是 `npm test`。從專案設定與 CI 查出實際指令，結果才跟合併時的檢查一致。
 - **驗證行為而非實作，mock 只用在邊界**：綁定內部實作的測試在重構時會誤報；mock 太多則會出現測試通過、正式環境卻壞掉的情況。
 - **不靠放寬測試過關**：跳過或放寬測試等於移除證據。程式碼沒變就重跑同一個指令也得不到新資訊。
-- **細節放在 skill**：第 7 條指向 `skill://test-driven-development`，裡面有測試分級、反模式與範例，需要時才讀取，不必每個 session 都載入。這個 skill 要另外安裝：
-
-  ```sh
-  npx skills add addyosmani/agent-skills --skill test-driven-development -g
-  ```
+- **細節放在 skill**：`test-driven-development` 有測試分級、反模式與範例，需要時才讀取，不必每個 session 都載入。它來自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)，跟其他 skill 一起以 submodule 放在 `skills/agent-skills`，安裝方式見「使用方式」。
 
 ## 版本控制：不加 AI 署名
 
@@ -150,11 +146,23 @@ git clone --recurse-submodules https://github.com/PttCodingMan/agents-md.git ~/a
 ln -sf ~/agents-md/AGENTS.md ~/.omp/agent/AGENTS.md
 ```
 
-寫作風格的 skill 放在 `skills/` 底下的 submodule。clone 時沒加 `--recurse-submodules` 的話，補抓一次：
+寫作風格的 skill 和 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 都放在 `skills/` 底下的 submodule。clone 時沒加 `--recurse-submodules` 的話，補抓一次：
 
 ```sh
 git -C ~/agents-md submodule update --init
 ```
+
+agent-skills 要讓 agent 自動找到，需要把每個 skill symlink 到 agent 讀取 skill 的目錄（omp 讀 `~/.agents/skills`，Claude Code 讀 `~/.claude/skills`）：
+
+```sh
+for d in ~/agents-md/skills/agent-skills/skills/*/; do
+  n=$(basename "$d")
+  ln -sfn "${d%/}" ~/.agents/skills/"$n"
+  ln -sfn ../../.agents/skills/"$n" ~/.claude/skills/"$n"
+done
+```
+
+升級後上游新增的 skill 要再跑一次上面的指令。
 
 升級 skill 時，先拉上游最新版，看過改動再 commit：
 
