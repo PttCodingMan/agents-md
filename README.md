@@ -92,6 +92,16 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **用意**：整份檔案讀進對話會佔用 context、稀釋重點，大檔還可能被截斷。結構化資料用腳本篩選、統計，結果比用眼睛讀更準確，也能重跑確認。
 - **程式碼不適用**：理解程式碼需要完整的上下文（邏輯、命名、呼叫關係），只擷取片段容易漏掉關鍵，所以照常直接讀取。
 
+## 寫作風格
+
+> 寫給人讀的文字依語言套用對應的 skill：英文用 [humanizer](https://github.com/blader/humanizer)，繁體中文用 [speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)。
+
+- **用意**：AI 寫的文字有固定的痕跡，例如「不是 A 而是 B」、硬湊的三點排比、結尾的總結句、滿版的粗體和破折號。讀者一眼就認得出來，重點也被這些包裝蓋住。兩個 skill 都以 Wikipedia 整理的 AI 寫作特徵為基礎，專門改掉這些痕跡。
+- **用 submodule 鎖版本**：skill 的內容就是 agent 照著做的指令，鎖在特定 commit，升級前能先看過上游改了什麼。
+- **放在守則旁邊**：agent 從守則所在目錄讀 skill，跟 `name.md` 同一套找法，不用替每個 agent 另外安裝。
+- **自己寫的文件直接套用**：speak-human-tw 預設先列清單等確認。agent 自己寫的內容反正會經過 review，每次停下來問只會拖慢流程；改寫我原本寫的文字才需要先確認。
+- **對話回覆不套用**：回覆要照固定的回報格式（編號問答），跟這兩個 skill 減少條列的方向衝突。
+
 ## 回覆語言與格式
 
 - 回覆使用繁體中文，這是我日常思考與閱讀最快的語言。
@@ -136,8 +146,24 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 建議用 symlink 指回 clone 下來的 repo，改規則時直接 commit：
 
 ```sh
-git clone https://github.com/PttCodingMan/agents-md.git ~/agents-md
+git clone --recurse-submodules https://github.com/PttCodingMan/agents-md.git ~/agents-md
 ln -sf ~/agents-md/AGENTS.md ~/.omp/agent/AGENTS.md
+```
+
+寫作風格的 skill 放在 `skills/` 底下的 submodule。clone 時沒加 `--recurse-submodules` 的話，補抓一次：
+
+```sh
+git -C ~/agents-md submodule update --init
+```
+
+升級 skill 時，先拉上游最新版，看過改動再 commit：
+
+```sh
+git -C ~/agents-md submodule update --remote
+```
+
+```sh
+git -C ~/agents-md diff --submodule=diff
 ```
 
 想讓 agent 用名字稱呼你，就在 repo 裡建立 `name.md`：
