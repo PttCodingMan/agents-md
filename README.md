@@ -129,6 +129,13 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 3. **做了哪些驗證？** 列出實際跑過的驗證，以及為什麼足以證明完成；沒驗證到的部分要明說。這一項用來防止「看起來完成」與「確實完成」之間的落差。
 4. **順手修了什麼？** 有才列。讓第 2 條允許的小修正保持透明，不會混在主要改動裡被忽略。
 
+## 本機規則
+
+> `AGENTS.md` 最後一行用 `@~/agents-md/AGENTS.local.md` 匯入本機規則。
+
+- **用意**：只適用於自己電腦的規則（例如某個帳號不能執行哪個軟體）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
+- **自動載入**：omp 和 Claude Code 都支援 `@` 匯入，不用額外設定。沒有這個檔案時，什麼都不會載入。
+
 ## 使用方式
 
 把 `AGENTS.md` 放到你的 agent 會讀取全域指示的位置，例如：
@@ -178,4 +185,10 @@ git -C ~/agents-md diff --submodule=diff
 
 ```sh
 echo '你的名字' > ~/agents-md/name.md
+```
+
+只適用於自己電腦的規則，寫在 repo 裡的 `AGENTS.local.md`，格式跟 `AGENTS.md` 相同：
+
+```sh
+$EDITOR ~/agents-md/AGENTS.local.md
 ```
