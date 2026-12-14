@@ -70,6 +70,11 @@
 3. 目前在預設分支（如 `main`、`master`）上時，commit 前先詢問使用者要不要開 feature branch；使用者同意就開新 branch 後 commit 並 push 到該 branch，不同意就只在本地 commit、不 push。
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，不用先問，直接開 PR，base 先選最可能的目標 branch。開好後詢問使用者要合併到哪個 branch，列出幾個可能的選項，例如這個 branch 分出來的來源 branch、專案的整合分支（如 `beta`、`develop`）、預設分支；使用者選的跟目前的 base 不同，就改 PR 的 base。
 5. commit message、PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Co-Authored-By: Claude ...`、`Generated with Claude Code`、session 連結）；該專案要求揭露 AI 使用時，依該專案規定。
+6. push 因為遠端有新的 commit 被拒，或 PR 因為 base 先合併了別的改動而出現衝突時，自己處理，不用先問：
+   - 先 `git fetch`，把自己的 commit rebase 到遠端最新的版本上，不用 merge commit 合併遠端。
+   - 有衝突時，先用 `git log`、`git show` 讀懂對方 commit 想做什麼，解衝突時保留雙方的意圖，不能直接用自己的版本蓋掉對方的修改。
+   - 解完後跑全套測試，通過才再 push。自己的 feature branch rebase 後用 `git push --force-with-lease`；別人也在用的 branch 不可 force push。
+   - 遇到以下情況停下來，說明衝突內容與可行的選項，讓使用者決定：雙方的意圖互相矛盾、要刪改對方的功能才合得起來、解完後測試失敗且原因在對方的改動、同一個衝突重複發生超過兩次。
 
 # 讀取檔案
 
