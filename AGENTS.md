@@ -73,12 +73,12 @@
 
 # Moirai
 
-repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Moirai](https://github.com/moirai-flow/Moirai) 流程規則時，流程細節照那份規則，並用以下規則取代「版本控制」第 1、3、4 條：
+repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Moirai](https://github.com/moirai-flow/Moirai) 流程規則時，流程細節照那份規則，並用以下規則取代「版本控制」第 1、3、4 條。start、wait 腳本的實際指令（路徑、副檔名、參數）以 repo 的 Moirai 規則為準：
 
-- AC 確認後、寫程式前，用 `scripts/start.sh` 開 worktree 和 draft PR，之後只在那個 worktree 工作，再照「測試」第 1 條先寫會失敗的測試。不問要不要開 feature branch，也不問 PR 要合併到哪個 branch。
+- AC 確認後、寫程式前，用 start 腳本開 worktree 和 draft PR，之後只在那個 worktree 工作，再照「測試」第 1 條先寫會失敗的測試。不問要不要開 feature branch，也不問 PR 要合併到哪個 branch。
 - 每完成一個能運作的步驟就 commit 並 push。
-- 工作完成、驗證通過後，不用先詢問，直接跑 `scripts/wait.sh <PR>`，照它的 exit code 處理。exit 0 之後才依「回報格式」回報，第 1 項附上要試什麼、在整合分支（預設 `beta`）的哪個 commit。
-- 回報後收到 advisor 意見並要修正時，PR 已經合併就用 `scripts/start.sh` 開新的 PR，改完一樣跑 `wait.sh`，exit 0 後再重新回報。
+- 工作完成、驗證通過後，不用先詢問，直接跑 wait 腳本，照它的 exit code 處理。exit 0 之後才依「回報格式」回報，第 1 項附上要試什麼、在整合分支（預設 `beta`）的哪個 commit。
+- 回報後收到 advisor 意見並要修正時，PR 已經合併就用 start 腳本開新的 PR，改完一樣跑 wait 腳本，exit 0 後再重新回報。
 
 # 讀取檔案
 
