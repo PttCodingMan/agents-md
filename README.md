@@ -101,7 +101,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 ## Moirai
 
-> repo 採用 [Moirai](https://github.com/PttCodingMan/Moirai) 時，改用 `start.sh` 先開 draft PR、做完跑 `wait.sh`，取代版本控制的 push、開 PR 與詢問規則。
+> repo 採用 [Moirai](https://github.com/moirai-flow/Moirai) 時，改用 `start.sh` 先開 draft PR、做完跑 `wait.sh`，取代版本控制的 push、開 PR 與詢問規則。
 
 - **用意**：Moirai 讓多個 agent 同時在同一個 repo 開發。其他 agent 靠開著的 draft PR 知道誰在做什麼，PR 由 `wait.sh` 跟上 `beta`、測過再一個一個合併。原本「做完才 push」「在預設分支上先問要不要開 branch」「開 PR 後問要合併到哪」這三條，會讓工作沒登記就開工，或讓 agent 停下來等人回答。
 - **只在 repo 有寫 Moirai 規則時切換**：沒設定 Moirai 的 repo，branch 沒有保護、也沒有 `wait.sh`，照原本的規則走。

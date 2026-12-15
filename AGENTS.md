@@ -73,7 +73,7 @@
 
 # Moirai
 
-repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Moirai](https://github.com/PttCodingMan/Moirai) 流程規則時，流程細節照那份規則，並用以下規則取代「版本控制」第 1、3、4 條：
+repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Moirai](https://github.com/moirai-flow/Moirai) 流程規則時，流程細節照那份規則，並用以下規則取代「版本控制」第 1、3、4 條：
 
 - AC 確認後、寫程式前，用 `scripts/start.sh` 開 worktree 和 draft PR，之後只在那個 worktree 工作，再照「測試」第 1 條先寫會失敗的測試。不問要不要開 feature branch，也不問 PR 要合併到哪個 branch。
 - 每完成一個能運作的步驟就 commit 並 push。
