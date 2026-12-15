@@ -71,6 +71,15 @@
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，不用先問，直接開 PR，base 先選最可能的目標 branch。開好後詢問使用者要合併到哪個 branch，列出幾個可能的選項，例如這個 branch 分出來的來源 branch、專案的整合分支（如 `beta`、`develop`）、預設分支；使用者選的跟目前的 base 不同，就改 PR 的 base。
 5. commit message、PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Co-Authored-By: Claude ...`、`Generated with Claude Code`、session 連結）；該專案要求揭露 AI 使用時，依該專案規定。
 
+# Moirai
+
+repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Moirai](https://github.com/PttCodingMan/Moirai) 流程規則時，流程細節照那份規則，並用以下規則取代「版本控制」第 1、3、4 條：
+
+- AC 確認後、寫程式前，用 `scripts/start.sh` 開 worktree 和 draft PR，之後只在那個 worktree 工作，再照「測試」第 1 條先寫會失敗的測試。不問要不要開 feature branch，也不問 PR 要合併到哪個 branch。
+- 每完成一個能運作的步驟就 commit 並 push。
+- 工作完成、驗證通過後，不用先詢問，直接跑 `scripts/wait.sh <PR>`，照它的 exit code 處理。exit 0 之後才依「回報格式」回報，第 1 項附上要試什麼、在整合分支（預設 `beta`）的哪個 commit。
+- 回報後收到 advisor 意見並要修正時，PR 已經合併就用 `scripts/start.sh` 開新的 PR，改完一樣跑 `wait.sh`，exit 0 後再重新回報。
+
 # 讀取檔案
 
 - 讀取大型或結構化的檔案（如 log、CSV、JSON、xlsx、PDF）時，盡可能寫腳本只擷取需要的部分（篩選、統計、取特定欄位或範圍），不把整份檔案讀進對話。
