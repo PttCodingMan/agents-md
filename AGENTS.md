@@ -79,10 +79,11 @@ repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Plyline](https://github.com/plyline-fl
 - 每完成一個能運作的步驟就 commit 並 push。
 - 工作完成、驗證通過後，不用先詢問，直接跑 wait 腳本，照它的 exit code 處理。exit 0 之後才依「回報格式」回報，第 1 項附上要試什麼、在整合分支（預設 `beta`）的哪個 commit。
 - 回報後收到 advisor 意見並要修正時，PR 已經合併就用 start 腳本開新的 PR，改完一樣跑 wait 腳本，exit 0 後再重新回報。
+- 工作能拆成互不相依的幾塊時，盡量平行開發：提出 AC 時一併列出拆法，使用者確認後，每塊交給一個 sub agent，各自用 start 腳本開 worktree 和 PR，照這一節的流程做到 wait 腳本 exit 0。會改到同一段程式碼的部分不拆；前後相依的部分等前一塊合進整合分支後再開工。主 session 負責派工和追進度，全部完成後照「Sub agent」第 3 條收尾，再統一回報。
 
 ## 個人使用（repo 沒導入 Plyline）
 
-repo 沒有 Plyline 規則，但使用者要求，或某個 feat 能拆成互不相依、可平行開發的工作且使用者同意時，照 [Plyline README 的 On a feature branch](https://github.com/plyline-flow/Plyline/blob/beta/README.md#on-a-feature-branch-optional) 把那個 feat 分支當整合分支。設定 commit 裡的規則就是這個 repo 的 Plyline 規則，之後照上面四條走；feat 送進 `main` 的 PR 等使用者交代才開，不套「版本控制」第 4 條。
+repo 沒有 Plyline 規則，但使用者要求，或某個 feat 能拆成互不相依、可平行開發的工作且使用者同意時，照 [Plyline README 的 On a feature branch](https://github.com/plyline-flow/Plyline/blob/beta/README.md#on-a-feature-branch-optional) 把那個 feat 分支當整合分支。設定 commit 裡的規則就是這個 repo 的 Plyline 規則，之後照上面五條走；feat 送進 `main` 的 PR 等使用者交代才開，不套「版本控制」第 4 條。
 
 # 讀取檔案
 
