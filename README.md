@@ -108,8 +108,6 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **個人使用**：一個 feat 能拆成幾件互不相依的工作時，就算 repo 沒導入 Plyline，也可以讓幾個 agent 平行做。feat 當整合分支，子工作的 PR 在 feat 上測過才合併，全部做完再送進 `main`。步驟和試跑踩過的坑寫在 Plyline README，這裡不重抄。送進 `main` 的 PR 就是 Plyline 的 promote，所以等使用者交代才開。
 - **能拆就平行開 PR**：Plyline 本來就是讓多個 agent 同時開發，工作拆成互不相依的幾塊，各自開 PR，總時間接近最慢那一塊。拆太細反而更慢，因為每個 sub agent 都要重新讀程式碼，PR 也要排隊等 CI、一個一個合併，所以每一塊要大到值得各自寫測試、跑一輪 CI 才拆。
 - **細節不重抄**：exit code 怎麼處理、`beta` 紅了誰負責，都寫在 repo 自己的規則裡。主守則只處理衝突的部分，Plyline 更新時不用兩邊一起改。腳本只寫 start、wait，不寫路徑和副檔名，因為 Plyline 曾把 `.sh` 換成 `.py`；實際指令一律看 repo 的規則。
-- **先 AC、再開 PR、再寫測試**：AC 決定 PR 的範圍，所以要先確認；draft PR 要在寫任何程式碼前開，失敗的測試是開 PR 後的第一步。
-- **advisor 的修正開新 PR**：wait 腳本合併後會刪掉 branch，已合併的 PR 不能再推東西上去。
 
 ## 讀取檔案
 

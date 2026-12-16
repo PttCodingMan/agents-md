@@ -75,8 +75,6 @@
 
 repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Plyline](https://github.com/plyline-flow/Plyline) 流程規則時，開工、push、合併和回報時機都照那份規則，「版本控制」第 1、3、4 條不適用。那份規則沒提到的部分照以下規則，start、wait 腳本的實際指令（路徑、副檔名、參數）以 repo 的 Plyline 規則為準：
 
-- AC 確認後才用 start 腳本開 PR。
-- 回報後收到 advisor 意見並要修正時，PR 已經合併就用 start 腳本開新的 PR，改完一樣跑 wait 腳本，exit 0 後再重新回報。
 - 工作能拆成互不相依的幾塊時，盡量平行開發：提出 AC 時一併列出拆法，使用者確認後，每塊交給一個 sub agent，各自用 start 腳本開 worktree 和 PR，照 Plyline 規則做到 wait 腳本 exit 0。每一塊都要大到值得各自寫測試、各自跑一輪 CI 才拆，只拆得出零碎小改動就用一個 PR 做完；會改到同一段程式碼的部分不拆；前後相依的部分等前一塊合進整合分支後再開工。主 session 負責派工和追進度，全部完成後照「Sub agent」第 3 條收尾，再統一回報。
 
 ## 個人使用（repo 沒導入 Plyline）
