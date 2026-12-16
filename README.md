@@ -104,7 +104,8 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 > repo 採用 [Moirai](https://github.com/moirai-flow/Moirai) 時，改用 start 腳本先開 draft PR、做完跑 wait 腳本，取代版本控制的 push、開 PR 與詢問規則。
 
 - **用意**：Moirai 讓多個 agent 同時在同一個 repo 開發。其他 agent 靠開著的 draft PR 知道誰在做什麼，PR 由 wait 腳本跟上 `beta`、測過再一個一個合併。原本「做完才 push」「在預設分支上先問要不要開 branch」「開 PR 後問要合併到哪」這三條，會讓工作沒登記就開工，或讓 agent 停下來等人回答。
-- **只在 repo 有寫 Moirai 規則時切換**：沒設定 Moirai 的 repo，branch 沒有保護、也沒有 wait 腳本，照原本的規則走。
+- **只在 repo 有寫 Moirai 規則時切換**：沒設定 Moirai 的 repo，branch 沒有保護、也沒有 wait 腳本，照原本的規則走；使用者指定個人使用時例外，見下一條。
+- **個人使用**：一個 feat 能拆成幾件互不相依的工作時，就算 repo 沒導入 Moirai，也可以讓幾個 agent 平行做。feat 當整合分支，子工作的 PR 在 feat 上測過才合併，全部做完再送進 `main`。步驟和試跑踩過的坑寫在 Moirai README，這裡不重抄。送進 `main` 的 PR 就是 Moirai 的 promote，所以等使用者交代才開。
 - **細節不重抄**：exit code 怎麼處理、`beta` 紅了誰負責，都寫在 repo 自己的規則裡。主守則只處理衝突的部分，Moirai 更新時不用兩邊一起改。腳本只寫 start、wait，不寫路徑和副檔名，因為 Moirai 曾把 `.sh` 換成 `.py`；實際指令一律看 repo 的規則。
 - **先 AC、再開 PR、再寫測試**：AC 決定 PR 的範圍，所以要先確認；draft PR 要在寫任何程式碼前開，失敗的測試是開 PR 後的第一步。
 - **advisor 的修正開新 PR**：wait 腳本合併後會刪掉 branch，已合併的 PR 不能再推東西上去。
