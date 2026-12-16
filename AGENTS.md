@@ -79,7 +79,7 @@ repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 [Plyline](https://github.com/plyline-fl
 - 每完成一個能運作的步驟就 commit 並 push。
 - 工作完成、驗證通過後，不用先詢問，直接跑 wait 腳本，照它的 exit code 處理。exit 0 之後才依「回報格式」回報，第 1 項附上要試什麼、在整合分支（預設 `beta`）的哪個 commit。
 - 回報後收到 advisor 意見並要修正時，PR 已經合併就用 start 腳本開新的 PR，改完一樣跑 wait 腳本，exit 0 後再重新回報。
-- 工作能拆成互不相依的幾塊時，盡量平行開發：提出 AC 時一併列出拆法，使用者確認後，每塊交給一個 sub agent，各自用 start 腳本開 worktree 和 PR，照這一節的流程做到 wait 腳本 exit 0。會改到同一段程式碼的部分不拆；前後相依的部分等前一塊合進整合分支後再開工。主 session 負責派工和追進度，全部完成後照「Sub agent」第 3 條收尾，再統一回報。
+- 工作能拆成互不相依的幾塊時，盡量平行開發：提出 AC 時一併列出拆法，使用者確認後，每塊交給一個 sub agent，各自用 start 腳本開 worktree 和 PR，照這一節的流程做到 wait 腳本 exit 0。每一塊都要大到值得各自寫測試、各自跑一輪 CI 才拆，只拆得出零碎小改動就用一個 PR 做完；會改到同一段程式碼的部分不拆；前後相依的部分等前一塊合進整合分支後再開工。主 session 負責派工和追進度，全部完成後照「Sub agent」第 3 條收尾，再統一回報。
 
 ## 個人使用（repo 沒導入 Plyline）
 
