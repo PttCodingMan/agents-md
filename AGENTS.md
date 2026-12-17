@@ -69,7 +69,7 @@
 2. 只 commit 這次工作改動的內容，不把使用者或其他來源未完成的改動一起提交。
 3. 目前在預設分支（如 `main`、`master`）上時，commit 前先詢問使用者要不要開 feature branch；使用者同意就開新 branch 後 commit 並 push 到該 branch，不同意就只在本地 commit、不 push。
 4. push 後檢查目前 branch 是否已有 PR；不在預設分支且還沒有 PR 時，不用先問，直接開 PR，base 先選最可能的目標 branch。開好後詢問使用者要合併到哪個 branch，列出幾個可能的選項，例如這個 branch 分出來的來源 branch、專案的整合分支（如 `beta`、`develop`）、預設分支；使用者選的跟目前的 base 不同，就改 PR 的 base。
-5. commit message、PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Co-Authored-By: Claude ...`、`Generated with Claude Code`、session 連結）；該專案要求揭露 AI 使用時，依該專案規定。
+5. PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Generated with Claude Code`、`Co-Authored-By: Claude ...`、session 連結）；commit message 保留工具預設加上的署名（如 `Co-Authored-By: Claude ...`）。該專案要求揭露 AI 使用時，依該專案規定。
 
 # Plyline
 
