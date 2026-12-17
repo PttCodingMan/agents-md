@@ -92,11 +92,11 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **不靠放寬測試過關**：跳過或放寬測試等於移除證據。程式碼沒變就重跑同一個指令也得不到新資訊。
 - **細節放在 skill**：`test-driven-development` 有測試分級、反模式與範例，需要時才讀取，不必每個 session 都載入。它來自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)，跟其他 skill 一起以 submodule 放在 `skills/agent-skills`，安裝方式見「使用方式」。
 
-## 版本控制：不加 AI 署名
+## 版本控制：PR 與留言不加 AI 署名
 
-> commit、PR 與 GitHub 留言不加 AI 署名或來源標記；專案要求揭露 AI 使用時依專案規定。
+> PR 與 GitHub 留言不加 AI 署名或來源標記，commit 保留工具預設的署名；專案要求揭露 AI 使用時依專案規定。
 
-- **用意**：這些內容由我 review 並負責，署名與 session 連結對讀者沒有資訊價值，只是雜訊。
+- **用意**：PR 與留言由我 review 並負責，署名與 session 連結對讀者沒有資訊價值，只是雜訊。
 - **但書**：有些開源專案規定要揭露 AI 使用（如 commit trailer 或 PR 描述中註明），參與這類專案時以專案規定為準。
 
 ## Plyline
