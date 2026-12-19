@@ -187,17 +187,7 @@ ln -sf ~/agents-md/AGENTS.md ~/.omp/agent/AGENTS.md
 git -C ~/agents-md submodule update --init
 ```
 
-agent-skills 要讓 agent 自動找到，需要把每個 skill symlink 到 agent 讀取 skill 的目錄（omp 讀 `~/.agents/skills`，Claude Code 讀 `~/.claude/skills`）：
-
-```sh
-for d in ~/agents-md/skills/agent-skills/skills/*/; do
-  n=$(basename "$d")
-  ln -sfn "${d%/}" ~/.agents/skills/"$n"
-  ln -sfn ../../.agents/skills/"$n" ~/.claude/skills/"$n"
-done
-```
-
-升級後上游新增的 skill 要再跑一次上面的指令。
+agent-skills 不用 symlink 到 agent 的 skill 目錄。守則需要的那一份會照路徑讀取，全部連結只會讓每個 session 多載入一批用不到的 skill 描述。
 
 升級 skill 時，先拉上游最新版，看過改動再 commit：
 
