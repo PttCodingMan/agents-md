@@ -35,6 +35,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 > 舊路徑或介面過時就直接移除，不加相容層或 fallback。
 
 - **用意**：個人與小團隊專案很少真的有外部消費者需要相容期。相容層會讓程式碼同時存在兩套做法，後來的人（和 agent）不知道該用哪一套，而「暫時保留」的東西幾乎不會被移除。
+- **已發佈的套件先問**：發上 PyPI 這類套件庫的公開介面有外部使用者，移除或改動會讓他們升級後壞掉，要不要留過渡期由人決定。
 - **資料例外**：已經存在的資料（資料庫 schema、設定檔、持久化檔案）不能遺失。格式變動時提供一次性轉換，轉換完就刪掉舊格式的讀取路徑，不留雙軌。
 
 ### 4. 設計與架構
@@ -89,7 +90,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **bug 先重現**：沒有失敗的測試就沒有證據證明問題被找到了，修完也無法確認是這次的改動讓問題消失。重現用的測試同時防止同一個 bug 再回來。
 - **用專案自己的測試指令**：agent 容易直接假設是 `npm test`。從專案設定與 CI 查出實際指令，結果才跟合併時的檢查一致。
 - **驗證行為而非實作，mock 只用在邊界**：綁定內部實作的測試在重構時會誤報；mock 太多則會出現測試通過、正式環境卻壞掉的情況。
-- **不靠放寬測試過關**：跳過或放寬測試等於移除證據。程式碼沒變就重跑同一個指令也得不到新資訊。
+- **不靠放寬測試過關**：跳過或放寬測試等於移除證據。程式碼沒變就重跑同一個指令也得不到新資訊；排查不穩定的測試是例外，重跑就是在蒐集資訊。
 - **細節放在 skill**：`test-driven-development` 有測試分級、反模式與範例，需要時才讀取，不必每個 session 都載入。它來自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)，跟其他 skill 一起以 submodule 放在 `skills/agent-skills`，安裝方式見「使用方式」。
 
 ## 版本控制：PR 與留言不加 AI 署名
@@ -122,7 +123,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 - **用意**：AI 寫的文字有固定的痕跡，例如「不是 A 而是 B」、硬湊的三點排比、結尾的總結句、滿版的粗體和破折號。讀者一眼就認得出來，重點也被這些包裝蓋住。兩個 skill 都以 Wikipedia 整理的 AI 寫作特徵為基礎，專門改掉這些痕跡。
 - **用 submodule 鎖版本**：skill 的內容就是 agent 照著做的指令，鎖在特定 commit，升級前能先看過上游改了什麼。
-- **放在守則旁邊**：agent 從守則所在目錄讀 skill，跟 `name.md` 同一套找法，不用替每個 agent 另外安裝。
+- **放在守則旁邊**：agent 從守則所在目錄讀 skill，不用替每個 agent 另外安裝。`AGENTS.md` 通常透過 symlink 載入（如 `~/.claude/CLAUDE.md`），要解析 symlink 才找得到 repo 裡的 skill。
 - **自己寫的文件直接套用**：speak-human-tw 預設先列清單等確認。agent 自己寫的內容反正會經過 review，每次停下來問只會拖慢流程；改寫我原本寫的文字才需要先確認。
 - **對話回覆不套用**：回覆要照固定的回報格式（編號問答），跟這兩個 skill 減少條列的方向衝突。
 
@@ -133,14 +134,6 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - commit message 與 PR 使用英文，配合開源協作慣例與工具生態。
 - 程式碼註解用繁體中文；參與別人的專案時跟隨該專案原本的語言，尊重既有慣例。
 - 不使用 emoji：在終端機、commit log 與文件中是雜訊，也會降低專業感。
-
-## 稱呼
-
-> 對話開始時讀取守則所在目錄的 `name.md`，每次回答開頭用裡面的名字稱呼使用者。
-
-- **用意**：這個 repo 是共用的，名字不能寫死在 `AGENTS.md` 裡。每個人在自己 clone 的 repo 放一個 `name.md`，內容只寫名字；這個檔案已列在 `.gitignore`，不會被 commit。
-- **解析 symlink**：`AGENTS.md` 通常是透過 symlink 載入（如 `~/.claude/CLAUDE.md`），agent 要找的是 repo 裡的 `name.md`，不是 symlink 所在目錄。
-- **沒有就不叫**：沒有 `name.md` 的人不會被亂取名字。
 
 ## 回報範圍
 
@@ -161,7 +154,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 > `AGENTS.md` 最後一行用 `@~/agents-md/AGENTS.local.md` 匯入本機規則。
 
-- **用意**：只適用於自己電腦的規則（例如某個帳號不能執行哪個軟體）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
+- **用意**：只適用於自己的規則（例如怎麼稱呼你、哪些 repo 可以直接推預設分支）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
 - **自動載入**：omp 和 Claude Code 都支援 `@` 匯入，不用額外設定。沒有這個檔案時，什麼都不會載入。
 
 ## 使用方式
@@ -199,14 +192,14 @@ git -C ~/agents-md submodule update --remote
 git -C ~/agents-md diff --submodule=diff
 ```
 
-想讓 agent 用名字稱呼你，就在 repo 裡建立 `name.md`：
-
-```sh
-echo '你的名字' > ~/agents-md/name.md
-```
-
-只適用於自己電腦的規則，寫在 repo 裡的 `AGENTS.local.md`，格式跟 `AGENTS.md` 相同：
+只適用於自己的規則，寫在 repo 裡的 `AGENTS.local.md`，格式跟 `AGENTS.md` 相同。想讓 agent 用名字稱呼你，也寫在這裡：
 
 ```sh
 $EDITOR ~/agents-md/AGENTS.local.md
+```
+
+```markdown
+# 稱呼
+
+- 每次回答開頭稱呼使用者「你的名字」。
 ```
