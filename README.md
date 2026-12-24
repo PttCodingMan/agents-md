@@ -1,8 +1,8 @@
 # agents-md
 
-我的全域 `AGENTS.md`：每個專案都會載入的開發守則，給 coding agent（omp、Claude Code、Codex 等）遵循。
+我的全域 `AGENTS.md`：每個專案都會載入的開發守則，給 coding agent（Claude Code、Codex 等）遵循。
 
-本機的 `~/.omp/agent/AGENTS.md` 是指向這個 repo 中 `AGENTS.md` 的 symlink，改規則就直接在這裡 commit。
+本機的 `~/.claude/CLAUDE.md` 是指向這個 repo 中 `AGENTS.md` 的 symlink，改規則就直接在這裡 commit。
 
 ## 為什麼需要這份守則
 
@@ -61,7 +61,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **判斷留在主 session**：sub agent 只看得到交代的內容，需要取捨的事由掌握完整脈絡的一方決定。交代沒寫到的，停下來問比猜錯重做便宜。
 - **小改動自己做**：sub agent 每次都從零開始，要重新讀檔、重建脈絡。只動幾行的工作，寫交代的時間比直接改還長。
 - **同一組檔案不平行改**：容易衝突，合併時還得再判斷一次，所以依序派。
-- **收尾自己確認**：用 just-wiki 實測時，Sonnet 接手實作後比較常漏掉更新文件和最後的全套測試（見 `omp-settings.md`）。
+- **收尾自己確認**：用 just-wiki 實測時，Sonnet 接手實作後比較常漏掉更新文件和最後的全套測試。
 
 ### 7. 檔案大小
 
@@ -177,7 +177,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 > `AGENTS.md` 最後一行用 `@~/agents-md/AGENTS.local.md` 匯入本機規則。
 
 - **用意**：只適用於自己的規則（例如怎麼稱呼你、哪些 repo 可以直接推預設分支）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
-- **自動載入**：omp 和 Claude Code 都支援 `@` 匯入，不用額外設定。沒有這個檔案時，什麼都不會載入。
+- **自動載入**：Claude Code 支援 `@` 匯入，不用額外設定。沒有這個檔案時，什麼都不會載入。
 
 ## 使用方式
 
@@ -185,7 +185,6 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 | Agent | 位置 |
 | --- | --- |
-| omp | `~/.omp/agent/AGENTS.md` |
 | Codex | `~/.codex/AGENTS.md` |
 | Claude Code | `~/.claude/CLAUDE.md` |
 
@@ -193,7 +192,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 ```sh
 git clone --recurse-submodules https://github.com/PttCodingMan/agents-md.git ~/agents-md
-ln -sf ~/agents-md/AGENTS.md ~/.omp/agent/AGENTS.md
+ln -sf ~/agents-md/AGENTS.md ~/.claude/CLAUDE.md
 ```
 
 寫作風格的 skill 和 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 都放在 `skills/` 底下的 submodule。clone 時沒加 `--recurse-submodules` 的話，補抓一次：
