@@ -116,12 +116,12 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 ## Plyline
 
-> repo 採用 [Plyline](https://github.com/plyline-flow/Plyline) 時，開工、push、合併和回報時機都照它的規則，取代版本控制的 push、開 PR 與詢問規則。
+> repo 使用 [Plyline](https://github.com/plyline-flow/Plyline) 時，先跑 `plyline rules`；跟這份守則抵觸的地方以 Plyline 為準，也不另外開 PR。
 
-- **用意**：Plyline 讓多個 agent 同時在同一個 repo 開發。每個任務開工前先用 `plyline start` 登記，其他 agent 才知道誰在做什麼；做完由 `plyline wait` 把任務跟最新的整合分支合起來跑檢查，通過才合併，一次一個。原本「做完才 push」「在預設分支上先問怎麼處理」「開 PR 後問要合併到哪」這三條，會讓工作沒登記就開工，或讓 agent 停下來等人回答。
-- **兩種版本怎麼認**：git 版把設定寫在 clone 的 git config，所以看有沒有 `plyline.check`；舊版腳本的規則寫在 repo 的 `AGENTS.md` 或 `CLAUDE.md`。兩種都不符合的 repo 照原本的規則走。
-- **能拆就平行做**：工作拆成互不相依的幾塊，各自一個任務，總時間接近最慢那一塊。拆太細反而更慢，因為每個 sub agent 都要重新讀程式碼，任務也要排隊一個一個跑檢查、合併，所以每一塊要大到值得各自寫測試、跑一輪檢查才拆。
-- **細節不重抄**：exit code 怎麼處理、哪些事不能做，git 版由 `plyline rules` 印出來，舊版寫在 repo 自己的規則裡。主守則只處理衝突的部分，Plyline 更新時不用兩邊一起改。
+- **用意**：Plyline 讓多個 agent 同時在同一個 repo 開發，任務要先登記才開工，由 `plyline wait` 跑過檢查後合併。這跟版本控制的「做完才 push」「在預設分支上先問」抵觸，所以寫明聽誰的。
+- **怎麼認**：設定寫在 clone 的 git config，看有沒有 `plyline.check`。
+- **不另外開 PR**：合併由 `plyline wait` 負責，但 `plyline rules` 沒提到 PR。不寫明的話，agent push 後還是會照版本控制去開一個。
+- **細節不重抄**：規則由安裝的 Plyline 印出來，升級時不用改這份守則。
 
 ## 新增或修改守則
 

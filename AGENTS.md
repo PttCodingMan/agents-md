@@ -78,16 +78,7 @@
 
 # Plyline
 
-[Plyline](https://github.com/plyline-flow/Plyline) 有兩種版本，repo 符合任一種時，開工、push、合併和回報時機都照它的規則，「版本控制」第 1、3、4 條不適用：
-
-- git 版：clone 設了 `git config plyline.check`。開工前先跑 `plyline rules`，照印出的規則走。
-- 舊版腳本：repo 的 `AGENTS.md` 或 `CLAUDE.md` 有 Plyline 流程規則，指令的路徑和參數以那份規則為準。
-
-規則沒提到的部分照以下規則：
-
-- 工作能拆成互不相依的幾塊時，盡量平行開發：提出 AC 時一併列出拆法，使用者確認後，每塊交給一個 sub agent，各自用 `plyline start`（舊版是 start 腳本）開 worktree，照規則做到 `plyline wait`（舊版是 wait 腳本）exit 0。
-- 每一塊要大到值得各自寫測試、各自跑一輪 check 才拆，只拆得出零碎小改動就用一個任務做完；會改到同一段程式碼的部分不拆；前後相依的部分等前一塊合進整合分支後再開工。
-- 主 session 負責派工和追進度，全部完成後照「開發守則」第 6 條最後一項收尾，再統一回報。
+repo 使用 [Plyline](https://github.com/plyline-flow/Plyline) 時（`git config plyline.check` 有值），先跑 `plyline rules`；跟這份守則抵觸的地方以 Plyline 為準，也不另外開 PR。
 
 # 新增或修改守則
 
