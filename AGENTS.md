@@ -78,9 +78,9 @@
 
 # Plyline
 
-repo 使用 [Plyline](https://github.com/plyline-flow/Plyline) 時（`git config plyline.check` 有值），先跑 `plyline rules`；跟這份守則抵觸的地方以 Plyline 為準，也不另外開 PR。
+repo 使用 [Plyline](https://github.com/plyline-flow/Plyline) 時（`git config plyline.check` 有值），先跑 `plyline rules`；跟這份守則抵觸的地方以 Plyline 為準，也不另外開 PR。例外：sub agent 做完只 push，主 session 放行後才跑 `plyline wait`。
 
-工作能拆成兩個以上任務時，用 `long-task` skill。只有一個任務而且交給 sub agent 時，也照那個 skill 的「合併前檢視」，主 session 看過才放行合併。
+工作能拆成兩個以上任務時，用 `long-task` skill。只有一個任務而且交給 sub agent 時，也照那個 skill 的「派工」和「合併前檢視」，主 session 看過才放行合併。
 
 # 新增或修改守則
 

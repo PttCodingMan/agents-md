@@ -1,6 +1,6 @@
 ---
 name: long-task
-description: 在使用 Plyline 的 repo 裡，把一件工作拆成多個任務，由主 session 規劃、派工、合併前檢視，sub agent 各自實作到合併。工作能拆成兩個以上任務、要接手或繼續既有計畫檔時使用；只有一個任務時，只看「派工」和「合併前檢視」。
+description: 在使用 Plyline 的 repo 裡，把一件工作拆成多個任務，由主 session 規劃、派工、合併前檢視，sub agent 各自實作到合併。工作能拆成兩個以上任務、要接手或繼續既有計畫檔時使用；只有一個任務時，只看「派工」和「合併前檢視」，不用計畫檔。
 ---
 
 # 長任務
@@ -34,7 +34,7 @@ repo：<路徑>　整合分支：<分支>　狀態：待確認 | 進行中 | 驗
 - <時間> <決定與理由>
 
 ## 紀錄
-- <時間> <任務> <派工、檢視結論、放行、合併 commit、senior 審查結論>
+- <時間> <任務> <派工、檢視結論與檢視的 commit、放行的 commit、合併 commit、senior 審查結論>
 ```
 
 時間用 `date '+%F %T'` 取得，不要估。
@@ -70,7 +70,16 @@ repo：<路徑>　整合分支：<分支>　狀態：待確認 | 進行中 | 驗
 
 ### 3. 合併前檢視
 
-每個任務合併前，主 session 都要看過。先在任務的 worktree 對整合分支看 diff（`git diff <整合分支>...HEAD`），再判斷風險。全部符合才算低風險：
+每個任務合併前，主 session 都要看過。先在任務的 worktree 確認 `git status` 乾淨，記下 HEAD 的 commit，再看它對遠端整合分支的 diff；本地可能沒有整合分支，或已經落後：
+
+```sh
+git fetch origin <整合分支>
+git diff FETCH_HEAD...HEAD
+```
+
+`plyline.remote` 不是 `origin` 時換成它的值；是 `.` 時不用 fetch，直接跟本地的整合分支比。
+
+接著判斷風險。全部符合才算低風險：
 
 - 增刪合計不超過 300 行，而且只做一件事
 - 沒動到資料庫 schema、migration 或已存資料的格式
@@ -87,7 +96,9 @@ repo：<路徑>　整合分支：<分支>　狀態：待確認 | 進行中 | 驗
 結論用 SendMessage 傳給原本的 sub agent，它記得脈絡：
 
 - **退回**：寫明哪一條 AC 或哪個問題沒過。同一任務退回 2 次還不過，停止重試，派 `senior` 查原因，或重拆任務。
-- **放行**：先把狀態改成已放行，再要求它跑 `plyline wait`，處理到合併完成。它為了通過檢查或解衝突改了程式碼時，要回報改了什麼；改動超出單純解衝突就重新檢視。
+- **放行**：只放行檢視過的那個 commit。有計畫檔時，先把狀態改成已放行並記下 commit。訊息寫明 commit，要求它確認 HEAD 相同、`git status` 乾淨，才跑 `plyline wait`；不同就停下回報。
+
+放行後只要有新的 commit，包括修檢查失敗和解衝突，放行就失效：sub agent 測試、push 後停下，回報改了什麼和新的 commit，主 session 看過新增的改動再重新放行。沒有新 commit 時，它可以照 `plyline wait` 印出的指示重跑。
 
 ### 4. 需要使用者的時候
 
@@ -107,4 +118,4 @@ repo：<路徑>　整合分支：<分支>　狀態：待確認 | 進行中 | 驗
 2. 狀態是待確認就回到規劃，先取得使用者確認。
 3. 進行中但 sub agent 已不在的任務：計畫檔有使用者確認的紀錄，就派新的 sub agent 在原本的 worktree 接手，交代中引用那段確認；沒有就先問使用者。不要重新 `plyline start`。
 4. 已經 push、只差檢視與合併的任務：主 session 檢視後，可以直接在它的 worktree 跑 `plyline wait`；檢查失敗或有衝突才派 sub agent 接手。
-5. 已放行但還沒合併的任務：確認 worktree 的 commit 跟檢視時相同才繼續 `plyline wait`，否則重新檢視。放行和檢視都要在紀錄寫下 commit。
+5. 已放行但還沒合併的任務：確認 worktree 的 commit 跟檢視時相同才繼續 `plyline wait`，否則重新檢視。
