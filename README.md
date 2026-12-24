@@ -61,6 +61,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **判斷留在主 session**：sub agent 只看得到交代的內容，需要取捨的事由掌握完整脈絡的一方決定。交代沒寫到的，停下來問比猜錯重做便宜。
 - **小改動自己做**：sub agent 每次都從零開始，要重新讀檔、重建脈絡。只動幾行的工作，寫交代的時間比直接改還長。
 - **同一組檔案不平行改**：容易衝突，合併時還得再判斷一次，所以依序派。
+- **派工用固定的 agent**：`agents/` 有 `senior`、`implementer`、`searcher` 三種，模型、思考等級和可用工具都寫在定義裡，也拿掉了再往下派的工具，不用每次交代。
 - **收尾自己確認**：用 just-wiki 實測時，Sonnet 接手實作後比較常漏掉更新文件和最後的全套測試。
 
 ### 7. 檔案大小
@@ -90,7 +91,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 > 盡可能不要修改 `application.properties`；有修改要說明。
 
-- **用意**：`application.properties` 影響整個應用程式的行為與各環境的設定，改動容易牽連範圍外的功能，也容易在 review 時被忽略。必須改時明確說明，讓人能判斷影響。
+- **用意**：Claude Code 的權限規則會在編輯前跳確認。`application.properties` 影響整個應用程式的行為與各環境的設定，改動容易牽連範圍外的功能，也容易在 review 時被忽略。必須改時明確說明，讓人能判斷影響。
 
 ## 測試
 
@@ -109,9 +110,9 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 - **做完就推**：回報「完成」時，遠端要看得到對應的 commit。改動只留在本地，換一台機器或換一個 session 就接不上。
 - **只 commit 這次的改動**：工作目錄裡可能有我做到一半的東西，一起提交會把沒完成的內容混進去。
-- **預設分支先問**：推上預設分支不好收回，有些 repo 推了就部署。也有 repo 本來就直接推，所以問一次，由人選開 branch、直接推，或只留在本地。
+- **預設分支先問**：推上預設分支不好收回，有些 repo 推了就部署。Claude Code 由 `hooks/ask_default_branch.py` 檢查，在預設分支 commit 或 push 過去之前會跳確認。本來就直接推的 repo 寫進直推清單，不會再問。
 - **PR 直接開，目標不明確才問**：PR 開錯可以改 base、可以關，不值得停下來等。合併到哪個 branch 會影響別人，目標只有一個就直接用，有好幾個可能才問。
-- **不加 AI 署名**：PR 與留言由我 review 並負責，署名與 session 連結對讀者沒有資訊價值，只是雜訊。commit 保留工具預設的署名。
+- **不加 AI 署名**：PR 與留言由我 review 並負責，署名與 session 連結對讀者沒有資訊價值，只是雜訊。commit 保留工具預設的署名。Claude Code 的 PR 署名由設定關掉，GitHub 留言沒有對應的設定，靠守則。
 - **但書**：有些開源專案規定要揭露 AI 使用（如 commit trailer 或 PR 描述中註明），參與這類專案時以專案規定為準。
 
 ## Plyline
@@ -176,7 +177,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 > `AGENTS.md` 最後一行用 `@~/agents-md/AGENTS.local.md` 匯入本機規則。
 
-- **用意**：只適用於自己的規則（例如怎麼稱呼你、哪些 repo 可以直接推預設分支）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
+- **用意**：只適用於自己的規則（例如怎麼稱呼你）不該放進共用 repo。`AGENTS.local.md` 已列在 `.gitignore`，不會被 commit。
 - **自動載入**：Claude Code 支援 `@` 匯入，不用額外設定。沒有這個檔案時，什麼都不會載入。
 
 ## 使用方式
@@ -212,6 +213,49 @@ git -C ~/agents-md submodule update --remote
 ```sh
 git -C ~/agents-md diff --submodule=diff
 ```
+
+### Claude Code 的設定與 hook
+
+連結 agent 定義：
+
+```sh
+ln -s ~/agents-md/agents ~/.claude/agents
+```
+
+把下面的內容合併進 `~/.claude/settings.json`：
+
+```json
+{
+  "attribution": { "pr": "", "sessionUrl": false },
+  "permissions": { "ask": ["Edit(//**/application.properties)"] },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/agents-md/hooks/ask_default_branch.py ~/agents-md/hooks/direct-push-repos.local",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+可以直接推預設分支的 repo，寫在 `hooks/direct-push-repos.local`，每行一個 `owner/repo`。這個檔案不會被 commit，沒有它就一律詢問。
+
+hook 看不出指令在哪個 repo 執行、或自己出錯時，也會跳確認。它防的是 agent 疏忽，git alias 和腳本檔裡的指令看不到。
+
+改 hook 後跑測試：
+
+```sh
+python3 ~/agents-md/hooks/test_ask_default_branch.py
+```
+
+### 本機規則檔
 
 只適用於自己的規則，寫在 repo 裡的 `AGENTS.local.md`，格式跟 `AGENTS.md` 相同。想讓 agent 用名字稱呼你，也寫在這裡：
 

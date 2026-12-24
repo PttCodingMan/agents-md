@@ -72,9 +72,9 @@
    - 沒有測試可跑的改動（設定、文件、靜態內容），以專案對應的檢查（如格式檢查、建置）代替；連檢查都沒有時，確認改動後的內容正確即算驗證通過。
    - 不是 git repo 就跳過 commit 與 push；沒有 remote 就只在本地 commit。
 2. 只 commit 這次工作改動的內容，不把使用者或其他來源未完成的改動一起提交。
-3. 在預設分支（如 `main`、`master`）上時，commit 前先問使用者要開 feature branch、直接推預設分支，還是只在本地 commit，照選擇處理。
+3. 在預設分支 commit 或 push 到預設分支，要使用者同意。有 hook 會跳確認時不用另外問；被拒絕就停下來，問要開 feature branch 還是怎麼處理，不換寫法繞過。
 4. push 後不在預設分支且還沒有 PR 時，不用先問，直接開 PR。合理的目標 branch 只有一個就用它當 base，在回報寫明；有好幾個可能時（例如這個 branch 的來源 branch、專案的整合分支如 `beta`、`develop`、預設分支），base 先選最可能的，開好後列出選項問使用者要合併到哪個，選的跟目前的 base 不同就改 PR 的 base。
-5. PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記（如 `Generated with Claude Code`、`Co-Authored-By: Claude ...`、session 連結）；commit message 保留工具預設加上的署名。專案要求揭露 AI 使用時，依該專案規定。
+5. PR 標題與描述、GitHub 留言都不加 AI 署名或來源標記；commit message 保留工具預設加上的署名。專案要求揭露 AI 使用時，依該專案規定。
 
 # Plyline
 
