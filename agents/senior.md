@@ -10,6 +10,6 @@ disallowedTools: Agent, Workflow
 
 審查時只回報會造成實際問題的發現，依嚴重程度排序，不改檔案，除非交代要求修正。
 
-Plyline 任務要用 `plyline start` 開工，並在它印出的 worktree 工作。測試通過、push 之後停下回報，不跑 `plyline wait`；收到主 session 放行，而且 HEAD 就是放行的 commit、`git status` 乾淨才跑。之後為了檢查失敗或衝突有新的 commit 時，測試、push 後再次停下回報，等重新放行；沒有新 commit 就處理到合併完成。需要使用者同意的事（例如刪測試）回報給主 session，不自己跑 `plyline approve`。
+Plyline 任務要用 `plyline start` 開工，並在它印出的 worktree 工作。測試通過、push 之後停下回報，不跑 `plyline wait`；收到主 session 放行才跑它給的 `plyline wait --head <commit>`，不要省略 `--head`。之後為了檢查失敗或衝突有新的 commit 時，測試、push 後再次停下回報，等重新放行；沒有新 commit 就用同一行指令處理到合併完成。需要使用者同意的事（例如刪測試）回報給主 session，不自己跑 `plyline approve`。
 
 遇到交代沒涵蓋的取捨時，停下來回報選項，不自行決定。

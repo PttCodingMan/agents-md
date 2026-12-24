@@ -64,7 +64,7 @@ repo：<路徑>　整合分支：<分支>　狀態：待確認 | 進行中 | 驗
 - 目標、對應的 AC、範圍、不能碰的部分
 - 已做的決定、共用介面的約定
 - 要跑的驗證
-- push 後停下回報，收到放行才跑 `plyline wait`
+- 主 session 合併前會檢視：push 後停下回報，收到放行才跑主 session 給的 `plyline wait --head <commit>`
 
 等背景 agent 的完成通知，不輪詢。
 
@@ -96,13 +96,13 @@ git diff FETCH_HEAD...HEAD
 結論用 SendMessage 傳給原本的 sub agent，它記得脈絡：
 
 - **退回**：寫明哪一條 AC 或哪個問題沒過。同一任務退回 2 次還不過，停止重試，派 `senior` 查原因，或重拆任務。
-- **放行**：只放行檢視過的那個 commit。有計畫檔時，先把狀態改成已放行並記下 commit。訊息寫明 commit，要求它確認 HEAD 相同、`git status` 乾淨，才跑 `plyline wait`；不同就停下回報。
+- **放行**：只放行檢視過的那個 commit。有計畫檔時，先把狀態改成已放行並記下 commit。訊息給整行指令 `plyline wait --head <commit>`；分支上是別的 commit 時，`wait` 會停下，不會合併。
 
-放行後只要有新的 commit，包括修檢查失敗和解衝突，放行就失效：sub agent 測試、push 後停下，回報改了什麼和新的 commit，主 session 看過新增的改動再重新放行。沒有新 commit 時，它可以照 `plyline wait` 印出的指示重跑。
+放行後只要有新的 commit，包括修檢查失敗和解衝突，放行就失效：sub agent 測試、push 後停下，回報改了什麼和新的 commit，主 session 看過新增的改動，再用新的 commit 重新放行。沒有新 commit 時，它可以照 `wait` 印出的指示，用同一行指令重跑。
 
 ### 4. 需要使用者的時候
 
-- `plyline wait` 以 10 結束（刪了測試、加了跳過標記或空測試）：先看能不能不刪；必須刪才把清單給使用者看。使用者同意後，由主 session 跑 `plyline approve <分支> --digest <digest>`，再要 sub agent 重跑 `plyline wait`。不能自己代為同意。
+- `plyline wait` 以 10 結束（刪了測試、加了跳過標記或空測試）：先看能不能不刪；必須刪才把清單給使用者看。使用者同意後，由主 session 跑 `plyline approve <分支> --digest <digest>`，再要 sub agent 重跑同一行 `plyline wait --head <commit>`。不能自己代為同意。
 - 計畫沒涵蓋的取捨，而且會影響 AC 或範圍：列出選項問使用者。
 - 等使用者時，不相依的任務繼續進行。
 
@@ -117,5 +117,5 @@ git diff FETCH_HEAD...HEAD
 1. 讀計畫檔，跑 `plyline list`，看各任務 worktree 的 `git status` 和 `git log`。計畫檔和實際狀態不同時，以實際狀態為準並更新計畫檔。
 2. 狀態是待確認就回到規劃，先取得使用者確認。
 3. 進行中但 sub agent 已不在的任務：計畫檔有使用者確認的紀錄，就派新的 sub agent 在原本的 worktree 接手，交代中引用那段確認；沒有就先問使用者。不要重新 `plyline start`。
-4. 已經 push、只差檢視與合併的任務：主 session 檢視後，可以直接在它的 worktree 跑 `plyline wait`；檢查失敗或有衝突才派 sub agent 接手。
-5. 已放行但還沒合併的任務：確認 worktree 的 commit 跟檢視時相同才繼續 `plyline wait`，否則重新檢視。
+4. 已經 push、只差檢視與合併的任務：主 session 檢視後，可以直接在它的 worktree 跑 `plyline wait --head <檢視過的 commit>`；檢查失敗或有衝突才派 sub agent 接手。
+5. 已放行但還沒合併的任務：用計畫檔記下的 commit 跑 `plyline wait --head <commit>`；它因為 commit 不同而停下時，重新檢視。
