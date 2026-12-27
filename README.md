@@ -266,9 +266,9 @@ python3 ~/agents-md/hooks/test_ask_default_branch.py
 
 `claude-code/` 是我目前 `~/.claude` 設定的副本，不含憑證：
 
-- `settings.json`：模型用 `opus`、思考等級 high，advisor 關閉。上一節的 hook 還沒裝進這份設定，還原後要另外合併。
+- `settings.json`：模型用 `opus`、思考等級 high，advisor 關閉，已經包含上一節的 hook 和權限設定。
 - `statusline-command.sh`：狀態列腳本，`settings.json` 裡寫的是這台的絕對路徑，換機器要改。
-- `agents/`：只放在本機的 `developer`（medium）和 `verifier`（high），跟 `agents/` 目錄那三個分開。
+- `agents/`：只放在本機的 `developer`（medium）和 `verifier`（high）。`~/.claude/agents` 裡已經有這兩個檔案時，repo 的 `agents/` 不能整個目錄連結過去，要逐檔連結。
 
 這是副本，不是 symlink。改了 `~/.claude` 的設定後，要重新複製再 commit。
 

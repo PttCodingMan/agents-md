@@ -27,7 +27,18 @@
   },
   "model": "opus",
   "hooks": {
-    "PreToolUse": []
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/agents-md/hooks/ask_default_branch.py ~/agents-md/hooks/direct-push-repos.local",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   },
   "statusLine": {
     "type": "command",
