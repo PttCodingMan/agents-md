@@ -124,7 +124,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **不另外開 PR**：合併由 `plyline wait` 負責，但 `plyline rules` 沒提到 PR。不寫明的話，agent push 後還是會照版本控制去開一個。
 - **合併前由主 session 檢視**：`plyline wait` 檢查一過就合併，sub agent 一路做到底的話，主 session 看到時已經進了整合分支。所以 sub agent 做到 push 就停，放行後才合併。`plyline rules` 寫的是做完就跑 `plyline wait`，因此守則把這點列為例外。
 - **放行只對一個 commit 有效**：`plyline wait` 會合併當下最新的 commit。放行後為了修檢查或解衝突又改了程式碼，就要重新看過，否則沒檢視過的改動會直接進整合分支。
-- **長任務另外寫成 skill**：`skills/long-task` 寫了怎麼拆任務、派工、判斷風險、驗收，以及 session 中斷後怎麼靠計畫檔接手。只有需要時才載入。
+- **長任務另外寫成 skill**：`skills/long-task` 寫了怎麼拆任務、派工、判斷風險、驗收，以及 session 中斷後怎麼靠計畫檔接手。只有需要時才載入。給別人用的英文版在 [plyline-flow/skills](https://github.com/plyline-flow/skills)，不需要這裡的 agent 定義。
 - **細節不重抄**：規則由安裝的 Plyline 印出來，升級時不用改這份守則。
 
 ## 新增或修改守則
