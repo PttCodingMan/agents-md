@@ -262,6 +262,16 @@ hook 看不出指令在哪個 repo 執行、或自己出錯時，也會跳確認
 python3 ~/agents-md/hooks/test_ask_default_branch.py
 ```
 
+### Claude Code 設定備份
+
+`claude-code/` 是我目前 `~/.claude` 設定的副本，不含憑證：
+
+- `settings.json`：模型用 `opus`、思考等級 high，advisor 關閉。上一節的 hook 還沒裝進這份設定，還原後要另外合併。
+- `statusline-command.sh`：狀態列腳本，`settings.json` 裡寫的是這台的絕對路徑，換機器要改。
+- `agents/`：只放在本機的 `developer`（medium）和 `verifier`（high），跟 `agents/` 目錄那三個分開。
+
+這是副本，不是 symlink。改了 `~/.claude` 的設定後，要重新複製再 commit。
+
 ### 本機規則檔
 
 只適用於自己的規則，寫在 repo 裡的 `AGENTS.local.md`，格式跟 `AGENTS.md` 相同。想讓 agent 用名字稱呼你，也寫在這裡：
