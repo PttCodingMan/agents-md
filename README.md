@@ -285,3 +285,7 @@ $EDITOR ~/agents-md/AGENTS.local.md
 
 - 每次回答開頭稱呼使用者「你的名字」。
 ```
+
+## 授權
+
+[MIT](LICENSE)。`skills/` 裡的 submodule 依各自的授權。
