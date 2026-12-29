@@ -110,10 +110,10 @@ git diff FETCH_HEAD...HEAD
 
 結論用 SendMessage 傳給原本的 sub agent，它記得脈絡：
 
-- **退回**：寫明哪一條 AC 或哪個問題沒過。同一任務退回 2 次還不過，停止重試，派 `senior` 查原因，或重拆任務。
+- **退回**：寫明哪一條 AC 或哪個問題沒過。同一任務退回 2 次還不過，停止重試，派新的 `senior`（`model: fable`、`effort: high`）查原因並修好，或重拆任務。
 - **放行**：只放行檢視過的那個 commit。有計畫檔時，先把狀態改成已放行並記下 commit。訊息給整行指令 `plyline wait --head <commit>`，要求在背景執行、時限設 2 小時，因為排隊加檢查可能超過前景的 10 分鐘上限；分支上是別的 commit 時，`wait` 會停下，不會合併。
 
-放行後只要有新的 commit，包括修檢查失敗和解衝突，放行就失效：sub agent 測試、push 後停下，回報改了什麼和新的 commit，主 session 看過新增的改動，再用新的 commit 重新放行。沒有新 commit 時，它可以照 `wait` 印出的指示，用同一行指令重跑。
+放行後只要有新的 commit，包括修檢查失敗和解衝突，放行就失效：sub agent 測試、push 後停下，回報改了什麼和新的 commit，主 session 看過新增的改動，再用新的 commit 重新放行。`wait` 因檢查失敗結束時，不用同一個 commit 重跑，先查出原因；失敗跟這個任務無關時，另開任務修好、合併後再放行。其他沒有新 commit 的情況，它可以照 `wait` 印出的指示，用同一行指令重跑。
 
 ### 4. 需要使用者的時候
 
