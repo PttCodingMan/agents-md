@@ -36,7 +36,7 @@
    - 彼此獨立的工作平行派出；會改到同一組檔案或前後相依的工作依序派，不同時進行。
    - sub agent 自己做完交代的工作，不再往下派；遇到交代沒涵蓋的取捨時停下來回報，不自行決定。除了 Plyline 任務，commit、push、開 PR 都由主 session 驗收後處理。
    - 檢查或測試失敗時先查出原因並修好，不當成偶發直接重跑。同一個問題修 2 次還沒解決，或查不出原因時，改派新的 `senior`，指定 `model: fable`、`effort: high`，交代已排除的原因與證據。
-   - 主 session 收尾時自己看過 diff，確認符合交代、相關文件已更新，並用專案的測試指令跑過全套測試。
+   - 主 session 收尾時自己看過 diff，確認符合交代、相關文件已更新，並用專案的測試指令跑過全套測試；Plyline 任務的全套測試交給 `plyline wait`，見「Plyline」。
 
 7. 檔案大小：
    - 新寫的程式碼按職責分檔，單一檔案不超過約 800 行。
@@ -61,7 +61,7 @@
 
 1. 改動行為（新增邏輯、修 bug、改既有行為）時，先寫一個會失敗的測試，確認它是因為預期的原因失敗，再改程式碼讓它通過；純設定、文件、靜態內容的改動不適用。
 2. 修 bug 先用測試重現；測試沒有失敗代表還沒重現到問題，不能開始修。
-3. 先從 package.json、Makefile、CI workflow、README 查出專案實際用的測試指令，不假設是 `npm test`；開發過程跑單一測試，完成前跑全套測試。
+3. 先從 package.json、Makefile、CI workflow、README 查出專案實際用的測試指令，不假設是 `npm test`；開發過程跑單一測試，完成前跑全套測試（Plyline 任務除外，見「Plyline」）。
 4. 測試驗證輸入、輸出與可觀察的狀態，不驗證內部實作；優先使用真實實作，只在慢或結果不確定的邊界（網路、時間、外部服務）使用 mock。
 5. 測試名稱描述預期行為；測試之間互不依賴，結果每次都相同。
 6. 不以跳過、停用或放寬測試的方式讓測試通過；程式碼沒有變動時不重跑同一個測試指令，排查不穩定的測試除外。
@@ -80,6 +80,8 @@
 # Plyline
 
 repo 使用 [Plyline](https://github.com/plyline-flow/Plyline) 時（`git config plyline.check` 有值），先跑 `plyline rules`；跟這份守則抵觸的地方以 Plyline 為準，也不另外開 PR。例外：sub agent 做完只 push，主 session 放行後才跑 `plyline wait`。
+
+`plyline wait` 合併前會在合併後的結果上跑 `plyline.check`。它涵蓋全套測試時，主 session 和 sub agent 在本機都只跑跟改動相關的測試，不另外跑全套；`plyline.check` 是 `none` 或沒涵蓋的部分，照「測試」第 3 條在本機跑。
 
 工作能拆成兩個以上任務時，用 `long-task` skill。只有一個任務而且交給 sub agent 時，也照那個 skill 的「派工」和「合併前檢視」，主 session 看過才放行合併。
 

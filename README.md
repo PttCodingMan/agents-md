@@ -55,7 +55,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 
 ### 6. Sub agent
 
-> 主 session 思考、規劃、驗收，實作主要交給 sub agent；做完由主 session 看 diff、確認文件與全套測試。
+> 主 session 思考、規劃、驗收，實作主要交給 sub agent；做完由主 session 看 diff、確認文件與全套測試（Plyline 任務的全套測試由 `plyline wait` 跑）。
 
 - **用意**：讀檔、改檔、跑測試的過程很佔 context，留在 sub agent 裡，主 session 才能從規劃到驗收都記得完整脈絡。兩邊可以用同一個模型，主 session 的思考等級開高，照交代實作的 sub agent 開低一點。
 - **判斷留在主 session**：sub agent 只看得到交代的內容，需要取捨的事由掌握完整脈絡的一方決定。交代沒寫到的，停下來問比猜錯重做便宜。
@@ -126,6 +126,7 @@ Coding agent 預設的傾向通常是「多做一點比較保險」：多寫註�
 - **合併前由主 session 檢視**：`plyline wait` 檢查一過就合併，sub agent 一路做到底的話，主 session 看到時已經進了整合分支。所以 sub agent 做到 push 就停，放行後才合併。`plyline rules` 寫的是做完就跑 `plyline wait`，因此守則把這點列為例外。
 - **放行只對一個 commit 有效**：`plyline wait` 會合併當下最新的 commit。放行後為了修檢查或解衝突又改了程式碼，就要重新看過，否則沒檢視過的改動會直接進整合分支。
 - **長任務另外寫成 skill**：`skills/long-task` 寫了怎麼拆任務、派工、判斷風險、驗收，以及 session 中斷後怎麼靠計畫檔接手。只有需要時才載入。給別人用的英文版在 [plyline-flow/skills](https://github.com/plyline-flow/skills)，不需要這裡的 agent 定義。
+- **全套測試只跑一次**：`plyline wait` 會在合併後的結果上跑全套，本機先跑一次全套，多半只是把同一件事再做一遍。本機只跑相關測試，改動有問題時一樣很快就看得到。
 - **細節不重抄**：規則由安裝的 Plyline 印出來，升級時不用改這份守則。
 
 ## 新增或修改守則
